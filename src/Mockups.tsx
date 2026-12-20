@@ -59,15 +59,17 @@ export const TabletReal: React.FC<{ w: number; h: number; ry?: number; rx?: numb
 // background removed): the app screen (1280x800) is mapped onto the photo's
 // screen with a perspective matrix, so it sits exactly on the glass.
 const NB_MATRIZ = "matrix3d(0.37153578, -0.086574782, 0, -0.00018570713, -0.059937381, 0.44677352, 0, -3.0286637e-05, 0, 0, 1, 0, 295.91121, 139.82941, 0, 1)";
-export const NotebookFoto: React.FC<{ ancho: number; children: React.ReactNode }> = ({ ancho, children }) => {
+// espejo: the photo mirrored (the device turned the other way); the screen
+// is mirrored twice so its content still reads normally.
+export const NotebookFoto: React.FC<{ ancho: number; espejo?: boolean; children: React.ReactNode }> = ({ ancho, espejo, children }) => {
   const k = ancho / 1084;
   return (
-    <div style={{ position: "relative", width: ancho, height: 670 * k }}>
+    <div style={{ position: "relative", width: ancho, height: 670 * k, transform: espejo ? "scaleX(-1)" : undefined }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1084, height: 670, transform: `scale(${k})`, transformOrigin: "0 0" }}>
         <Img src={staticFile("carrusel/notebook.png")} style={{ position: "absolute", left: 0, top: 0, width: 1084, height: 670 }} />
         <div style={mascara("carrusel/notebook-pantalla.png", 1084, 670)}>
           <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 800, overflow: "hidden", transformOrigin: "0 0", transform: NB_MATRIZ }}>
-            {children}
+            <div style={{ position: "absolute", inset: 0, transform: espejo ? "scaleX(-1)" : undefined }}>{children}</div>
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 40%)" }} />
           </div>
         </div>
@@ -82,16 +84,16 @@ const FOTOS = {
   celular: { src: "carrusel/celular.png", mascara: "carrusel/celular-pantalla.png", W: 317, H: 610, sw: 390, sh: 844, m: "matrix3d(0.58034557, -0.045954471, 0, -9.6601991e-05, -0.0077620771, 0.60992361, 0, -4.4173163e-05, 0, 0, 1, 0, 43.923772, 38.868496, 0, 1)" },
   tablet: { src: "carrusel/tablet.png", mascara: "carrusel/tablet-pantalla.png", W: 653, H: 488, sw: 1180, sh: 820, m: "matrix3d(0.33858237, -0.071322198, 0, -0.00019491728, -0.034582385, 0.37658256, 0, -1.9645367e-05, 0, 0, 1, 0, 59.198345, 116.25333, 0, 1)" },
 };
-export const DispositivoFoto: React.FC<{ tipo: keyof typeof FOTOS; ancho: number; children: React.ReactNode }> = ({ tipo, ancho, children }) => {
+export const DispositivoFoto: React.FC<{ tipo: keyof typeof FOTOS; ancho: number; espejo?: boolean; children: React.ReactNode }> = ({ tipo, ancho, espejo, children }) => {
   const f = FOTOS[tipo];
   const k = ancho / f.W;
   return (
-    <div style={{ position: "relative", width: ancho, height: f.H * k }}>
+    <div style={{ position: "relative", width: ancho, height: f.H * k, transform: espejo ? "scaleX(-1)" : undefined }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: f.W, height: f.H, transform: `scale(${k})`, transformOrigin: "0 0" }}>
         <Img src={staticFile(f.src)} style={{ position: "absolute", left: 0, top: 0, width: f.W, height: f.H }} />
         <div style={mascara(f.mascara, f.W, f.H)}>
           <div style={{ position: "absolute", left: 0, top: 0, width: f.sw, height: f.sh, overflow: "hidden", transformOrigin: "0 0", transform: f.m }}>
-            {children}
+            <div style={{ position: "absolute", inset: 0, transform: espejo ? "scaleX(-1)" : undefined }}>{children}</div>
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 40%)" }} />
           </div>
         </div>

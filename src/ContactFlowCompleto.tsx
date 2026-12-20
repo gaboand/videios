@@ -57,7 +57,18 @@ const PANTALLA: Record<Disp, { w: number; h: number }> = {
   tablet: { w: 1180, h: 820 },
   celular: { w: 390, h: 844 },
 };
-const enCaja = (d: Disp, x: number, y: number) => (d === "celular" ? { x: 17 + x, y: 17 + y } : enFoto(d, x, y));
+// Focus point of the screen in the device box (mirrored devices: the photo
+// is flipped and so is the screen inside it).
+const enCaja = (d: Disp, x: number, y: number, espejo: boolean) => {
+  if (d === "celular") {
+    return { x: 17 + x, y: 17 + y };
+  }
+  if (!espejo) {
+    return enFoto(d, x, y);
+  }
+  const p = enFoto(d, PANTALLA[d].w - x, y);
+  return { x: CAJA[d].W - p.x, y: p.y };
+};
 
 // Camera at frame f of a scene: zoom and focus point (screen px), eased.
 const camara = (e: Escena, f: number) => {
@@ -123,7 +134,8 @@ const Pantalla: React.FC<{ g: number; escenas: Escena[] }> = ({ g, escenas }) =>
 
 // A group of consecutive scenes on the same device: the device comes in from
 // the right, stays, and leaves to the left while the next one comes in.
-const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde }) => {
+// espejo: the device turned the other way (every other group).
+const Grupo: React.FC<{ escenas: Escena[]; desde: number; espejo: boolean }> = ({ escenas, desde, espejo }) => {
   const frame = useCurrentFrame();
   const g = frame + desde;
   const { width, height } = useVideoConfig();
@@ -136,7 +148,7 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde 
   const c = camara(actual, g - B(actual.de));
   const caja = CAJA[d];
   const k = (height * 0.64) / caja.H;
-  const foco = enCaja(d, c.x, c.y);
+  const foco = enCaja(d, c.x, c.y, espejo);
   const esc = k * c.z;
   const dx = -(foco.x - caja.W / 2) * esc + (1 - entra) * 70 - sale * 70;
   const dy0 = -(foco.y - caja.H / 2) * esc;
@@ -147,13 +159,13 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde 
     <AbsoluteFill style={{ opacity: entra * (1 - sale) }}>
       <div style={{ position: "absolute", left: width / 2, top: height * 0.62, width: caja.W, height: caja.H, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${esc})`, perspective: 2400 }}>
         {d === "notebook" ? (
-          <NotebookFoto ancho={caja.W}>{pantalla}</NotebookFoto>
+          <NotebookFoto ancho={caja.W} espejo={espejo}>{pantalla}</NotebookFoto>
         ) : d === "tablet" ? (
-          <DispositivoFoto tipo="tablet" ancho={caja.W}>
+          <DispositivoFoto tipo="tablet" ancho={caja.W} espejo={espejo}>
             {pantalla}
           </DispositivoFoto>
         ) : (
-          <div style={{ transform: "rotateY(-9deg) rotateX(3deg)" }}>
+          <div style={{ transform: `rotateY(${espejo ? 9 : -9}deg) rotateX(3deg)` }}>
             <Dispositivo tipo="celular" w={390} h={844}>
               {pantalla}
             </Dispositivo>
@@ -163,6 +175,9 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde 
     </AbsoluteFill>
   );
 };
+
+// Device groups turned the other way (left to right), to alternate the views.
+const ESPEJO = [1, 3, 4, 6, 8];
 
 // Scenes grouped by consecutive device.
 const GRUPOS: Escena[][] = ESCENAS.reduce<Escena[][]>((acc, e) => {
@@ -180,12 +195,12 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
   return (
     <AbsoluteFill style={{ background: "#111" }}>
       <FondoAbstracto paleta={props.paleta} estilo={props.fondo} />
-      {GRUPOS.map((gr) => {
+      {GRUPOS.map((gr, i) => {
         const desde = B(gr[0].de) - CRUCE;
         const hasta = B(gr[gr.length - 1].a) + CRUCE;
         return (
           <Sequence key={gr[0].id} from={desde} durationInFrames={hasta - desde}>
-            <Grupo escenas={gr} desde={desde} />
+            <Grupo escenas={gr} desde={desde} espejo={ESPEJO.includes(i)} />
           </Sequence>
         );
       })}
