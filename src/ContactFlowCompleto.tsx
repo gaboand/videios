@@ -1,5 +1,6 @@
 import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ACT, clamp, Cromo, FUENTE, Tactil } from "./CFCBase";
+import { NB_BORDE, NB_CAJA, NotebookCSS, TAB_BORDE, TAB_CAJA, TabletCSS } from "./CFCEquipos";
 import { Campanas, Editor, Login, Sala } from "./CFCInicio";
 import { Chat, Control, Dashboard, Email } from "./CFCMovil";
 import { Comparacion, Plantillas, Resultados, Segmentacion, Unidades, WhatsApp } from "./CFCReportes";
@@ -8,12 +9,11 @@ import { Gancho } from "./ContactFlowIntegral";
 import { Dispositivo } from "./Dispositivos";
 import { FondoAbstracto } from "./FondoAbstracto";
 import { compas, MarcaAgua, Props } from "./Integral";
-import { DispositivoFoto, enFoto, FOTO_TAM, NotebookFoto } from "./Mockups";
 
 // Full Contact Flow video (16:9, about 86 s): the platform end to end.
 // Opens with the Contact Flow ad hook (person thinking, "¿La mora sube y las
-// ventas no acompañan?"), then 14 scenes on a notebook (product photo), a
-// tablet (product photo or straight, drawn in code) or a phone: configure (log in, live room, campaigns,
+// ventas no acompañan?"), then 14 scenes on a notebook, a tablet (turned or
+// straight) or a phone, all drawn in code (src/CFCEquipos.tsx): configure (log in, live room, campaigns,
 // flow editor, templates), run (results), talk to the customer (email, chat
 // with the bot, WhatsApp), measure (channel comparison, segmentation,
 // dashboard) and control (units, change log). Closes with the Axonia brand
@@ -50,8 +50,8 @@ const MEZCLA = 5; // half of the scene cross-fade inside a device
 
 // Device sizes (box in px) and the screen inside it.
 const CAJA: Record<Disp, { W: number; H: number }> = {
-  notebook: FOTO_TAM.notebook,
-  tablet: FOTO_TAM.tablet,
+  notebook: NB_CAJA,
+  tablet: TAB_CAJA,
   frente: { W: 1234, H: 874 },
   celular: { W: 424, H: 878 },
 };
@@ -67,14 +67,10 @@ const enCaja = (d: Disp, x: number, y: number, espejo: boolean) => {
   if (d === "celular") {
     return { x: 17 + x, y: 17 + y };
   }
-  if (d === "frente") {
-    return { x: 27 + x, y: 27 + y };
+  if (d === "frente" || d === "tablet") {
+    return { x: TAB_BORDE + x + (d === "tablet" ? (espejo ? 40 : -40) : 0), y: TAB_BORDE + y };
   }
-  if (!espejo) {
-    return enFoto(d, x, y);
-  }
-  const p = enFoto(d, PANTALLA[d].w - x, y);
-  return { x: CAJA[d].W - p.x, y: p.y };
+  return { x: NB_BORDE.x + x + (espejo ? -90 : 90), y: NB_BORDE.y + 40 + y };
 };
 
 // Camera at frame f of a scene: zoom and focus point (screen px), eased.
@@ -171,15 +167,13 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde 
     <AbsoluteFill style={{ opacity: entra * (1 - sale) }}>
       <div style={{ position: "absolute", left: width / 2, top: height * 0.62, width: caja.W, height: caja.H, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${esc})`, perspective: 2400 }}>
         {d === "notebook" ? (
-          <NotebookFoto ancho={caja.W} espejo={espejo}>{pantalla}</NotebookFoto>
+          <NotebookCSS lado={espejo ? -1 : 1}>{pantalla}</NotebookCSS>
         ) : d === "frente" ? (
           <Dispositivo tipo="tablet" w={1180} h={820}>
             {pantalla}
           </Dispositivo>
         ) : d === "tablet" ? (
-          <DispositivoFoto tipo="tablet" ancho={caja.W} espejo={espejo}>
-            {pantalla}
-          </DispositivoFoto>
+          <TabletCSS lado={espejo ? -1 : 1}>{pantalla}</TabletCSS>
         ) : (
           <div style={{ transform: `rotateY(${espejo ? 9 : -9}deg) rotateX(3deg)` }}>
             <Dispositivo tipo="celular" w={390} h={844}>
