@@ -151,3 +151,16 @@ export const NotebookReal: React.FC<{ w: number; h: number; ry?: number; rx?: nu
     </div>
   );
 };
+
+// Point of the app screen (x, y in screen px) on the product photo (photo px),
+// through the same perspective matrix the screen is drawn with. Used by the
+// videos to aim the camera at a spot of the screen.
+const MATRICES = { notebook: { m: NB_MATRIZ, W: 1084, H: 670, sw: 1280, sh: 800 }, tablet: { m: FOTOS.tablet.m, W: FOTOS.tablet.W, H: FOTOS.tablet.H, sw: 1180, sh: 820 } };
+export const FOTO_TAM = { notebook: { W: 1084, H: 670 }, tablet: { W: FOTOS.tablet.W, H: FOTOS.tablet.H } };
+export const enFoto = (tipo: "notebook" | "tablet", x: number, y: number) => {
+  const v = MATRICES[tipo].m.replace("matrix3d(", "").replace(")", "").split(",").map(Number);
+  const X = v[0] * x + v[4] * y + v[12];
+  const Y = v[1] * x + v[5] * y + v[13];
+  const W = v[3] * x + v[7] * y + v[15];
+  return { x: X / W, y: Y / W };
+};

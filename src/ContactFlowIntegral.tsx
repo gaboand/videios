@@ -13,7 +13,7 @@ import { compas, FPS, FUNDIDO, MarcaAgua, Pedazo, Pieza, Props, Subtitulo, Titul
 export const CF_INTEGRAL_FRAMES = 975;
 const NARANJA = "#FF8C42";
 
-const Gancho: React.FC<Props> = () => (
+export const Gancho: React.FC<Props> = () => (
   <GanchoFoto
     variante="c"
     conVideo

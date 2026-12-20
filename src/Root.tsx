@@ -29,6 +29,7 @@ import { CarruselOnboarding } from "./CarruselOnboarding";
 import { CarruselMotor } from "./CarruselMotor";
 import { CarruselCoreLending } from "./CarruselCoreLending";
 import { CF_INTEGRAL_FRAMES, ContactFlowIntegral } from "./ContactFlowIntegral";
+import { CF_COMPLETO_FRAMES, ContactFlowCompleto } from "./ContactFlowCompleto";
 import { CL_INTEGRAL_FRAMES, CoreLendingIntegral } from "./CoreLendingIntegral";
 import { OB_INTEGRAL_FRAMES, OnboardingIntegral } from "./OnboardingIntegral";
 import { MOTOR_INTEGRAL_FRAMES, MotorIntegral } from "./MotorIntegral";
@@ -380,6 +381,16 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        // Full Contact Flow video: the whole platform, hook and closing (16:9)
+        id="ContactFlowCompleto"
+        component={ContactFlowCompleto}
+        defaultProps={{ fondo: "ondas" as const, paleta: "gris" as const }}
+        durationInFrames={CF_COMPLETO_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
       />
       <Composition
         // Contact Flow ad with hook, voice-over and closing (16:9)
