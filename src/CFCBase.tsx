@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { Easing, Img, interpolate, spring, staticFile } from "remotion";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
@@ -132,9 +133,16 @@ export const posicion = (f: number, pts: Punto[]) => {
   return p;
 };
 
+// True on touch devices (tablet, phone): the pointer is drawn as a finger.
+export const Tactil = createContext(false);
+
 // Mouse pointer (notebook) with an orange ripple on each click.
 export const Puntero: React.FC<{ f: number; pts: Punto[]; clics: number[]; desde?: number; hasta?: number }> = ({ f, pts, clics, desde = -99, hasta = 9999 }) => {
+  const tactil = useContext(Tactil);
   const p = posicion(f, pts);
+  if (tactil) {
+    return <Dedo f={f} pts={pts} toques={clics} desde={desde} hasta={hasta} />;
+  }
   const vis = interpolate(f, [desde, desde + 8, hasta - 8, hasta], [0, 1, 1, 0], clamp);
   const clic = clics.find((t) => f >= t && f < t + 16);
   const onda = clic === undefined ? 0 : (f - clic) / 16;

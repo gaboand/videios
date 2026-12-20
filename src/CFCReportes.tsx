@@ -3,7 +3,7 @@ import { aparece, Boton, BORDE, clamp, FiltroPeriodo, I, Icono, Lectura, num, Pa
 
 // Middle screens of the full Contact Flow video: templates (tablet), campaign
 // results (notebook), the WhatsApp inbox answered by the bot (notebook),
-// channel comparison (tablet), segmentation (notebook) and units (tablet).
+// channel comparison (tablet), segmentation (straight tablet) and units (tablet).
 // Each receives f = frames since its scene started. Content areas: notebook
 // 1224 x 748, tablet 1124 x 768.
 
@@ -441,7 +441,7 @@ export const Segmentacion: React.FC<{ f: number }> = ({ f }) => {
         <div style={{ fontSize: 12.5, color: TINTA_2, marginTop: 3 }}>Distribución de los casos gestionados por Contact Flow</div>
       </div>
       <div style={{ position: "absolute", right: 24, top: 12 }}>
-        <FiltroPeriodo s={0.84} />
+        <FiltroPeriodo s={0.8} />
       </div>
       {[
         [I.barras, "Casos gestionados", num(8920 * k), `${num(12040 * k)} llamados`],
@@ -449,7 +449,7 @@ export const Segmentacion: React.FC<{ f: number }> = ({ f }) => {
         [I.usuarios, "A búsqueda de datos", num(1606 * k), "teléfono inválido"],
         ["M12 4 V20 M16 7 C16 5 8 5 8 8 C8 11 16 11 16 15 C16 18 8 18 8 16", "Deuda alcanzada", `$ ${num(1338 * k)} MM`, ""],
       ].map(([ic, t, v, s], i) => (
-        <Tarjeta key={t} style={{ left: 24 + i * 297, top: 96, width: 285, height: 74, display: "flex", alignItems: "center", gap: 14, padding: "0 16px", boxSizing: "border-box" }}>
+        <Tarjeta key={t} style={{ left: 24 + i * 272, top: 104, width: 260, height: 74, display: "flex", alignItems: "center", gap: 14, padding: "0 16px", boxSizing: "border-box" }}>
           <div style={{ width: 36, height: 36, borderRadius: 8, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icono d={ic} s={18} c={TINTA} />
           </div>
@@ -460,7 +460,7 @@ export const Segmentacion: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </Tarjeta>
       ))}
-      <Tarjeta style={{ left: 24, top: 182, width: 1176, height: 128, padding: "14px 18px", boxSizing: "border-box" }}>
+      <Tarjeta style={{ left: 24, top: 192, width: 1076, height: 128, padding: "14px 18px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>Distribución de resultados</div>
           <div style={{ display: "flex", background: "#e6e9ef", borderRadius: 8, padding: 3, fontSize: 11.5 }}>
@@ -485,14 +485,14 @@ export const Segmentacion: React.FC<{ f: number }> = ({ f }) => {
           ))}
         </div>
       </Tarjeta>
-      <div style={{ position: "absolute", left: 24, right: 24, top: 322, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ position: "absolute", left: 24, right: 24, top: 336, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>Detalle por categoría</div>
         <Boton t="Ver detalle completo" c="#1d4ed8" borde="#c7d7f5" s={12} />
       </div>
       {SEG.map(([n, c, v, p, sub, sv], i) => {
         const a = aparece(f, 14 + i * 3);
         return (
-          <Tarjeta key={n} style={{ left: 24 + (i % 4) * 297, top: 356 + Math.floor(i / 4) * 120, width: 285, height: 108, padding: "12px 16px", boxSizing: "border-box", opacity: a, transform: `translateY(${(1 - a) * 12}px)`, border: `1px solid ${BORDE}` }}>
+          <Tarjeta key={n} style={{ left: 24 + (i % 4) * 272, top: 370 + Math.floor(i / 4) * 124, width: 260, height: 108, padding: "12px 16px", boxSizing: "border-box", opacity: a, transform: `translateY(${(1 - a) * 12}px)`, border: `1px solid ${BORDE}` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13.5, fontWeight: 600, color: TINTA }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: c }} />
               {n}
@@ -511,7 +511,7 @@ export const Segmentacion: React.FC<{ f: number }> = ({ f }) => {
           </Tarjeta>
         );
       })}
-      <div style={{ position: "absolute", left: 24, top: 600, width: 1176, opacity: lectura, transform: `translateY(${(1 - lectura) * 14}px)` }}>
+      <div style={{ position: "absolute", left: 24, top: 626, width: 1076, opacity: lectura, transform: `translateY(${(1 - lectura) * 14}px)` }}>
         <Lectura texto="La categoría más frecuente es “Se dejó mensaje” con 4.870 casos (54,6%). Le sigue “Búsqueda de datos” con 18,0%." fecha="20/09/2026, 15:52" style={{ position: "relative", width: "100%" }} />
       </div>
     </div>

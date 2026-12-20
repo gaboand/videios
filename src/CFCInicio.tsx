@@ -233,7 +233,7 @@ export const Sala: React.FC<{ f: number }> = ({ f }) => {
             <div style={{ fontSize: 13, fontWeight: 600, marginTop: 2 }}>
               Casos: 1.201 / Intentos: {num(intentos)}
             </div>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "4px 10px", marginTop: 10, fontSize: 12, fontWeight: 600 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 42px)", justifyContent: "center", gap: "5px 4px", height: 40, marginTop: 10, fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
               {[
                 [C_LLAMANDO, act],
                 [RESULTADOS[0], 43 + fin[0]],
@@ -241,7 +241,7 @@ export const Sala: React.FC<{ f: number }> = ({ f }) => {
                 [RESULTADOS[2], 129 + fin[2]],
                 ["#9ca3af", 1201 - intentos - 15],
               ].map(([c, n], i) => (
-                <span key={i} style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <span key={i} style={{ display: "flex", alignItems: "center", justifyContent: i === 4 ? "center" : "flex-start", gap: 4, gridColumn: i === 4 ? "1 / -1" : undefined }}>
                   <span style={{ width: 9, height: 9, borderRadius: "50%", background: c as string }} />
                   {num(n as number)}
                 </span>
@@ -289,13 +289,13 @@ const FILAS_CAMP: [string, string, string, number, number, string][] = [
 ];
 const Lista: React.FC<{ f: number }> = ({ f }) => (
   <div style={{ position: "absolute", inset: 0 }}>
-    <div style={{ position: "absolute", left: 90, top: 18 }}>
+    <div style={{ position: "absolute", left: 36, top: 18 }}>
       <Volver />
       <div style={{ fontSize: 24, fontWeight: 700, color: TINTA, marginTop: 4 }}>Campañas</div>
       <div style={{ fontSize: 14, color: TINTA_2, marginTop: 2 }}>Elegí el canal.</div>
     </div>
     {CANALES.map(([t, d, ic], i) => (
-      <Tarjeta key={t} style={{ left: 90 + i * 266, top: 120, width: 252, height: 104, padding: 14, boxSizing: "border-box", transform: `scale(${i === 0 ? 1 - pulsado(f, CAMP_CLIC) * 0.04 : 1})`, boxShadow: i === 0 && f > CAMP_CLIC - 14 ? "0 0 0 2px #93c5fd" : "0 1px 4px rgba(20,30,50,0.06)" }}>
+      <Tarjeta key={t} style={{ left: 36 + i * 266, top: 120, width: 252, height: 104, padding: 14, boxSizing: "border-box", transform: `scale(${i === 0 ? 1 - pulsado(f, CAMP_CLIC) * 0.04 : 1})`, boxShadow: i === 0 && f > CAMP_CLIC - 14 ? "0 0 0 2px #93c5fd" : "0 1px 4px rgba(20,30,50,0.06)" }}>
         <div style={{ width: 32, height: 32, borderRadius: 7, background: NAVY_ICONO, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Icono d={ic} s={17} />
         </div>
@@ -303,7 +303,7 @@ const Lista: React.FC<{ f: number }> = ({ f }) => (
         <div style={{ fontSize: 11, color: TINTA_2, marginTop: 4 }}>{d}</div>
       </Tarjeta>
     ))}
-    <Tarjeta style={{ left: 90, top: 240, width: 1052, height: 62, display: "flex", alignItems: "center", padding: "0 20px", boxSizing: "border-box" }}>
+    <Tarjeta style={{ left: 36, top: 240, width: 1052, height: 62, display: "flex", alignItems: "center", padding: "0 20px", boxSizing: "border-box" }}>
       {[
         ["Campañas", "4", ""],
         ["Corriendo", "3", ""],
@@ -319,7 +319,7 @@ const Lista: React.FC<{ f: number }> = ({ f }) => (
         </div>
       ))}
     </Tarjeta>
-    <Tarjeta style={{ left: 90, top: 318, width: 1052, height: 410, overflow: "hidden" }}>
+    <Tarjeta style={{ left: 36, top: 318, width: 1052, height: 410, overflow: "hidden" }}>
       <div style={{ height: 40, background: "#0b3c6c", display: "flex", alignItems: "center", color: "white", fontSize: 12, fontWeight: 600, padding: "0 18px" }}>
         <div style={{ width: 400 }}>CAMPAÑA</div>
         <div style={{ width: 170 }}>ESTADO</div>
@@ -389,16 +389,16 @@ const Formulario: React.FC<{ f: number }> = ({ f }) => {
   const csv = aparece(g, 92);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 60, top: 16, display: "flex", alignItems: "center", gap: 10 }}>
+      <div style={{ position: "absolute", left: 36, top: 16, display: "flex", alignItems: "center", gap: 10 }}>
         <Icono d={I.robot} s={24} c={NAVY_ICONO} w={2.2} />
         <div style={{ fontSize: 22, fontWeight: 700, color: TINTA }}>Nueva campaña de Agente de Voz</div>
       </div>
-      <div style={{ position: "absolute", left: 60, top: 50, fontSize: 13, color: TINTA_2 }}>Configurá la campaña, subí la base y definí cuándo llama.</div>
-      <div style={{ position: "absolute", right: 60, top: 18, display: "flex", gap: 8 }}>
+      <div style={{ position: "absolute", left: 36, top: 50, fontSize: 13, color: TINTA_2 }}>Configurá la campaña, subí la base y definí cuándo llama.</div>
+      <div style={{ position: "absolute", right: 36, top: 18, display: "flex", gap: 8 }}>
         <Boton t="? Ayuda del archivo" />
         <Boton t="← Volver" />
       </div>
-      <Tarjeta style={{ left: 60, top: 86, width: 470, height: 360, padding: "16px 20px", boxSizing: "border-box" }}>
+      <Tarjeta style={{ left: 36, top: 86, width: 470, height: 360, padding: "16px 20px", boxSizing: "border-box" }}>
         <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>
           <span style={{ display: "inline-block", width: 20, height: 20, borderRadius: "50%", background: "#e8eef6", textAlign: "center", fontSize: 11, lineHeight: "20px", marginRight: 8 }}>1</span>Datos de la campaña
         </div>
@@ -414,7 +414,7 @@ const Formulario: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </div>
       </Tarjeta>
-      <Tarjeta style={{ left: 60, top: 460, width: 470, height: 260, padding: "16px 20px", boxSizing: "border-box" }}>
+      <Tarjeta style={{ left: 36, top: 460, width: 470, height: 260, padding: "16px 20px", boxSizing: "border-box" }}>
         <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>
           <span style={{ display: "inline-block", width: 20, height: 20, borderRadius: "50%", background: "#e8eef6", textAlign: "center", fontSize: 11, lineHeight: "20px", marginRight: 8 }}>2</span>Base de contactos
         </div>
@@ -433,7 +433,7 @@ const Formulario: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </div>
       </Tarjeta>
-      <Tarjeta style={{ left: 548, top: 86, width: 616, height: 410, padding: "16px 20px", boxSizing: "border-box" }}>
+      <Tarjeta style={{ left: 520, top: 86, width: 568, height: 410, padding: "16px 20px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>
             <span style={{ display: "inline-block", width: 20, height: 20, borderRadius: "50%", background: "#e8eef6", textAlign: "center", fontSize: 11, lineHeight: "20px", marginRight: 8 }}>3</span>Horario
@@ -463,7 +463,7 @@ const Formulario: React.FC<{ f: number }> = ({ f }) => {
           );
         })}
       </Tarjeta>
-      <Tarjeta style={{ left: 548, top: 510, width: 616, height: 210, padding: "16px 20px", boxSizing: "border-box" }}>
+      <Tarjeta style={{ left: 520, top: 510, width: 568, height: 210, padding: "16px 20px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ fontSize: 15, fontWeight: 600, color: TINTA }}>
             <span style={{ display: "inline-block", width: 20, height: 20, borderRadius: "50%", background: "#e8eef6", textAlign: "center", fontSize: 11, lineHeight: "20px", marginRight: 8 }}>4</span>Rellamados
@@ -510,15 +510,15 @@ export const Campanas: React.FC<{ f: number }> = ({ f }) => {
         clics={[CAMP_CLIC, CAMP_FORM + 10, CAMP_FORM + 48, CAMP_FORM + 86]}
         pts={[
           [0, 700, 560],
-          [CAMP_CLIC, 200, 180],
-          [CAMP_FORM + 10, 300, 168],
-          [CAMP_FORM + 48, 400, 378],
-          [CAMP_FORM + 70, 300, 520],
-          [CAMP_FORM + 86, 300, 607],
+          [CAMP_CLIC, 162, 172],
+          [CAMP_FORM + 10, 276, 170],
+          [CAMP_FORM + 48, 348, 378],
+          [CAMP_FORM + 70, 276, 520],
+          [CAMP_FORM + 86, 271, 607],
         ]}
       />
       {g > 70 && g < 90 ? (
-        <div style={{ position: "absolute", left: interpolate(g, [70, 86], [180, 250], clamp), top: interpolate(g, [70, 86], [480, 580], clamp), opacity: interpolate(g, [70, 74, 86, 90], [0, 0.9, 0.9, 0]), width: 30, height: 34, borderRadius: 4, background: "#2a8fa8", color: "white", fontSize: 8, fontWeight: 700, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 4, boxSizing: "border-box", boxShadow: "0 6px 14px rgba(0,0,0,0.25)", zIndex: 19 }}>
+        <div style={{ position: "absolute", left: interpolate(g, [70, 86], [156, 226], clamp), top: interpolate(g, [70, 86], [480, 580], clamp), opacity: interpolate(g, [70, 74, 86, 90], [0, 0.9, 0.9, 0]), width: 30, height: 34, borderRadius: 4, background: "#2a8fa8", color: "white", fontSize: 8, fontWeight: 700, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 4, boxSizing: "border-box", boxShadow: "0 6px 14px rgba(0,0,0,0.25)", zIndex: 19 }}>
           CSV
         </div>
       ) : null}

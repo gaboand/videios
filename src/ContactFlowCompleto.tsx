@@ -1,5 +1,5 @@
 import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { ACT, clamp, Cromo, FUENTE } from "./CFCBase";
+import { ACT, clamp, Cromo, FUENTE, Tactil } from "./CFCBase";
 import { Campanas, Editor, Login, Sala } from "./CFCInicio";
 import { Chat, Control, Dashboard, Email } from "./CFCMovil";
 import { Comparacion, Plantillas, Resultados, Segmentacion, Unidades, WhatsApp } from "./CFCReportes";
@@ -13,30 +13,32 @@ import { DispositivoFoto, enFoto, FOTO_TAM, NotebookFoto } from "./Mockups";
 // Full Contact Flow video (16:9, about 86 s): the platform end to end.
 // Opens with the Contact Flow ad hook (person thinking, "¿La mora sube y las
 // ventas no acompañan?"), then 14 scenes on a notebook (product photo), a
-// tablet (product photo) or a phone: configure (log in, live room, campaigns,
+// tablet (product photo or straight, drawn in code) or a phone: configure (log in, live room, campaigns,
 // flow editor, templates), run (results), talk to the customer (email, chat
 // with the bot, WhatsApp), measure (channel comparison, segmentation,
 // dashboard) and control (units, change log). Closes with the Axonia brand
 // closing. Scenes are cut on the bars of the music (129 BPM).
 
-type Disp = "notebook" | "tablet" | "celular";
+// frente: the straight tablet drawn in code (no perspective).
+type Disp = "notebook" | "tablet" | "frente" | "celular";
 type Toma = { f: number; z: number; x?: number; y?: number };
-type Escena = { id: string; disp: Disp; de: number; a: number; C: React.FC<{ f: number }>; activo?: number; tomas?: Toma[] };
+// espejo: the device turned the other way (left to right).
+type Escena = { id: string; disp: Disp; de: number; a: number; C: React.FC<{ f: number }>; activo?: number; tomas?: Toma[]; espejo?: boolean };
 
 const ESCENAS: Escena[] = [
   { id: "login", disp: "notebook", de: 2, a: 4, C: Login },
   { id: "sala", disp: "notebook", de: 4, a: 9, C: Sala, activo: ACT.inicio, tomas: [{ f: 0, z: 1 }, { f: 50, z: 1.45, x: 668, y: 520 }, { f: 196, z: 1.45, x: 668, y: 520 }, { f: 240, z: 1 }] },
-  { id: "campanas", disp: "notebook", de: 9, a: 13, C: Campanas, activo: ACT.campanas, tomas: [{ f: 0, z: 1 }, { f: 96, z: 1 }, { f: 130, z: 1.32, x: 560, y: 380 }, { f: 190, z: 1.32, x: 560, y: 380 }, { f: 222, z: 1 }] },
+  { id: "campanas", disp: "frente", de: 9, a: 13, C: Campanas, activo: ACT.campanas, tomas: [{ f: 0, z: 1 }, { f: 96, z: 1 }, { f: 130, z: 1.32, x: 560, y: 380 }, { f: 190, z: 1.32, x: 560, y: 380 }, { f: 222, z: 1 }] },
   { id: "editor", disp: "notebook", de: 13, a: 16, C: Editor, activo: ACT.flujos, tomas: [{ f: 0, z: 1 }, { f: 26, z: 1.45, x: 560, y: 470 }, { f: 100, z: 1.45, x: 1010, y: 470 }, { f: 128, z: 1 }] },
-  { id: "plantillas", disp: "tablet", de: 16, a: 18, C: Plantillas, activo: ACT.plantillas, tomas: [{ f: 0, z: 1 }, { f: 112, z: 1.12, x: 640, y: 480 }] },
+  { id: "plantillas", disp: "tablet", de: 16, a: 18, C: Plantillas, activo: ACT.plantillas, espejo: true, tomas: [{ f: 0, z: 1 }, { f: 112, z: 1.12, x: 640, y: 480 }] },
   { id: "resultados", disp: "notebook", de: 18, a: 20, C: Resultados, activo: ACT.campanas, tomas: [{ f: 0, z: 1 }, { f: 30, z: 1.4, x: 690, y: 560 }] },
-  { id: "email", disp: "celular", de: 20, a: 22, C: Email, tomas: [{ f: 0, z: 1.05 }, { f: 112, z: 1.12, x: 195, y: 470 }] },
+  { id: "email", disp: "celular", de: 20, a: 22, C: Email, espejo: true, tomas: [{ f: 0, z: 1.05 }, { f: 112, z: 1.12, x: 195, y: 470 }] },
   { id: "chat", disp: "celular", de: 22, a: 27, C: Chat, tomas: [{ f: 0, z: 1.12, x: 195, y: 470 }, { f: 40, z: 1.2, x: 195, y: 520 }] },
-  { id: "whatsapp", disp: "notebook", de: 27, a: 32, C: WhatsApp, activo: ACT.whatsapp, tomas: [{ f: 0, z: 1 }, { f: 30, z: 1.42, x: 620, y: 470 }, { f: 200, z: 1.42, x: 620, y: 470 }, { f: 236, z: 1 }] },
+  { id: "whatsapp", disp: "notebook", de: 27, a: 32, C: WhatsApp, activo: ACT.whatsapp, espejo: true, tomas: [{ f: 0, z: 1 }, { f: 30, z: 1.42, x: 620, y: 470 }, { f: 200, z: 1.42, x: 620, y: 470 }, { f: 236, z: 1 }] },
   { id: "comparacion", disp: "tablet", de: 32, a: 34, C: Comparacion, activo: ACT.comparacion, tomas: [{ f: 0, z: 1 }, { f: 40, z: 1.25, x: 640, y: 330 }] },
-  { id: "segmentacion", disp: "notebook", de: 34, a: 37, C: Segmentacion, activo: ACT.segmentacion, tomas: [{ f: 0, z: 1 }, { f: 70, z: 1 }, { f: 110, z: 1.32, x: 640, y: 560 }] },
+  { id: "segmentacion", disp: "frente", de: 34, a: 37, C: Segmentacion, activo: ACT.segmentacion, tomas: [{ f: 0, z: 1 }, { f: 70, z: 1 }, { f: 110, z: 1.32, x: 640, y: 560 }] },
   { id: "dashboard", disp: "celular", de: 37, a: 39, C: Dashboard, tomas: [{ f: 0, z: 1.05 }, { f: 112, z: 1.12 }] },
-  { id: "unidades", disp: "tablet", de: 39, a: 41, C: Unidades, activo: ACT.unidades, tomas: [{ f: 0, z: 1 }, { f: 40, z: 1.25, x: 640, y: 360 }] },
+  { id: "unidades", disp: "tablet", de: 39, a: 41, C: Unidades, activo: ACT.unidades, espejo: true, tomas: [{ f: 0, z: 1 }, { f: 40, z: 1.25, x: 640, y: 360 }] },
   { id: "control", disp: "celular", de: 41, a: 43, C: Control, tomas: [{ f: 0, z: 1.05 }, { f: 112, z: 1.12 }] },
 ];
 const FIN_BAR = 43;
@@ -50,11 +52,13 @@ const MEZCLA = 5; // half of the scene cross-fade inside a device
 const CAJA: Record<Disp, { W: number; H: number }> = {
   notebook: FOTO_TAM.notebook,
   tablet: FOTO_TAM.tablet,
+  frente: { W: 1234, H: 874 },
   celular: { W: 424, H: 878 },
 };
 const PANTALLA: Record<Disp, { w: number; h: number }> = {
   notebook: { w: 1280, h: 800 },
   tablet: { w: 1180, h: 820 },
+  frente: { w: 1180, h: 820 },
   celular: { w: 390, h: 844 },
 };
 // Focus point of the screen in the device box (mirrored devices: the photo
@@ -62,6 +66,9 @@ const PANTALLA: Record<Disp, { w: number; h: number }> = {
 const enCaja = (d: Disp, x: number, y: number, espejo: boolean) => {
   if (d === "celular") {
     return { x: 17 + x, y: 17 + y };
+  }
+  if (d === "frente") {
+    return { x: 27 + x, y: 27 + y };
   }
   if (!espejo) {
     return enFoto(d, x, y);
@@ -134,8 +141,9 @@ const Pantalla: React.FC<{ g: number; escenas: Escena[] }> = ({ g, escenas }) =>
 
 // A group of consecutive scenes on the same device: the device comes in from
 // the right, stays, and leaves to the left while the next one comes in.
-// espejo: the device turned the other way (every other group).
-const Grupo: React.FC<{ escenas: Escena[]; desde: number; espejo: boolean }> = ({ escenas, desde, espejo }) => {
+// espejo: taken from the first scene of the group.
+const Grupo: React.FC<{ escenas: Escena[]; desde: number }> = ({ escenas, desde }) => {
+  const espejo = Boolean(escenas[0].espejo);
   const frame = useCurrentFrame();
   const g = frame + desde;
   const { width, height } = useVideoConfig();
@@ -154,12 +162,20 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number; espejo: boolean }> = (
   const dy0 = -(foco.y - caja.H / 2) * esc;
   const arriba = height * 0.62 + dy0 - (caja.H * esc) / 2;
   const dy = dy0 + Math.max(0, height * 0.23 - arriba);
-  const pantalla = <Pantalla g={g} escenas={escenas} />;
+  const pantalla = (
+    <Tactil.Provider value={d !== "notebook"}>
+      <Pantalla g={g} escenas={escenas} />
+    </Tactil.Provider>
+  );
   return (
     <AbsoluteFill style={{ opacity: entra * (1 - sale) }}>
       <div style={{ position: "absolute", left: width / 2, top: height * 0.62, width: caja.W, height: caja.H, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${esc})`, perspective: 2400 }}>
         {d === "notebook" ? (
           <NotebookFoto ancho={caja.W} espejo={espejo}>{pantalla}</NotebookFoto>
+        ) : d === "frente" ? (
+          <Dispositivo tipo="tablet" w={1180} h={820}>
+            {pantalla}
+          </Dispositivo>
         ) : d === "tablet" ? (
           <DispositivoFoto tipo="tablet" ancho={caja.W} espejo={espejo}>
             {pantalla}
@@ -175,9 +191,6 @@ const Grupo: React.FC<{ escenas: Escena[]; desde: number; espejo: boolean }> = (
     </AbsoluteFill>
   );
 };
-
-// Device groups turned the other way (left to right), to alternate the views.
-const ESPEJO = [1, 3, 4, 6, 8];
 
 // Scenes grouped by consecutive device.
 const GRUPOS: Escena[][] = ESCENAS.reduce<Escena[][]>((acc, e) => {
@@ -195,12 +208,12 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
   return (
     <AbsoluteFill style={{ background: "#111" }}>
       <FondoAbstracto paleta={props.paleta} estilo={props.fondo} />
-      {GRUPOS.map((gr, i) => {
+      {GRUPOS.map((gr) => {
         const desde = B(gr[0].de) - CRUCE;
         const hasta = B(gr[gr.length - 1].a) + CRUCE;
         return (
           <Sequence key={gr[0].id} from={desde} durationInFrames={hasta - desde}>
-            <Grupo escenas={gr} desde={desde} espejo={ESPEJO.includes(i)} />
+            <Grupo escenas={gr} desde={desde} />
           </Sequence>
         );
       })}
@@ -213,7 +226,7 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
       <MarcaAgua hasta={CIERRE} />
       <Audio
         src={staticFile("musica/leave-the-key.mp3")}
-        volume={(f) => interpolate(f, [CF_COMPLETO_FRAMES - 45, CF_COMPLETO_FRAMES], [0.45, 0], clamp)}
+        volume={(f) => interpolate(f, [CF_COMPLETO_FRAMES - 45, CF_COMPLETO_FRAMES], [0.3, 0], clamp)}
       />
     </AbsoluteFill>
   );
