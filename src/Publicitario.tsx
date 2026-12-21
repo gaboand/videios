@@ -32,7 +32,7 @@ export type ConfigPublicitario = {
 
 export const destacado = (t: string) => <span style={{ color: NARANJA, fontWeight: 700 }}>{t}</span>;
 
-const Lateral: React.FC<{ izq: string[]; der: string[]; dur: number }> = ({ izq, der, dur }) => {
+export const Lateral: React.FC<{ izq: string[]; der: string[]; dur: number }> = ({ izq, der, dur }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const sale = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

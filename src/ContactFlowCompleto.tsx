@@ -9,7 +9,8 @@ import { CIERRE_FRAMES, CierreAxonia } from "./CierreAxonia";
 import { Gancho } from "./ContactFlowIntegral";
 import { Dispositivo } from "./Dispositivos";
 import { FondoAbstracto } from "./FondoAbstracto";
-import { compas, MarcaAgua, Props } from "./Integral";
+import { compas, MarcaAgua, Props, Titulo } from "./Integral";
+import { Lateral } from "./Publicitario";
 
 // Full Contact Flow video (16:9, about 86 s): the platform end to end.
 // Opens with the Contact Flow ad hook (person thinking, "¿La mora sube y las
@@ -43,6 +44,51 @@ const ESCENAS: Escena[] = [
   { id: "unidades", disp: "tablet", de: 39, a: 41, C: Unidades, activo: ACT.unidades, espejo: true, tomas: [{ f: 0, z: 1 }, { f: 40, z: 1.25, x: 640, y: 360 }] },
   { id: "control", disp: "celular", de: 41, a: 43, C: Control, tomas: [{ f: 0, z: 1.05 }, { f: 112, z: 1.12 }] },
 ];
+// Section titles (as in the ads): [from bar, to bar, label, line].
+const TITULOS: [number, number, string, string][] = [
+  [2, 4, "ACCESO SEGURO", "Usuarios y permisos por perfil"],
+  [4, 9, "SALA EN VIVO", "Llamados, emails y WhatsApp en simultáneo"],
+  [9, 13, "CAMPAÑAS", "Elegís el canal, cargás la base y programás los horarios"],
+  [13, 16, "EDITOR DE FLUJOS", "La estrategia de contacto en un editor visual"],
+  [16, 18, "PLANTILLAS", "Mensajes personalizados para cada canal"],
+  [18, 20, "RESULTADOS", "Cada caso, clasificado en tiempo real"],
+  [20, 27, "AGENTE DE IA", "El cliente conversa y se identifica en el chat"],
+  [27, 32, "WHATSAPP CON IA", "El bot atiende y una persona puede tomar la charla"],
+  [32, 34, "COMPARACIÓN DE CANALES", "Qué canal rinde más con tu cartera"],
+  [34, 37, "SEGMENTACIÓN", "Toda la gestión, por categoría de resultado"],
+  [37, 39, "DASHBOARD", "Los indicadores del mes, también en el celular"],
+  [39, 41, "UNIDADES", "El consumo de cada canal, bajo control"],
+  [41, 43, "CONTROL DE CAMBIOS", "Auditoría completa de cada acción"],
+];
+
+// Key words beside the device (as in the ads): [from bar, to bar, left, right].
+const LATERALES: [number, number, string[], string[]][] = [
+  [4.4, 8.7, ["Agente de voz", "Email", "WhatsApp", "SMS"], ["Estado en vivo", "Resultado de cada llamado"]],
+  [10.6, 12.8, [], ["Franjas horarias por día", "Rellamados automáticos", "Base desde un CSV"]],
+  [13.4, 15.8, ["Llamados, WhatsApp,\nemail y SMS", "Decisiones según\nel resultado", "Link al bot de chat"], []],
+  [16.3, 17.8, [], ["Variables del cliente", "Plantillas aprobadas\nde WhatsApp"]],
+  [18.3, 19.8, ["Compromisos de pago", "Reintentos", "Búsqueda de datos"], []],
+  [22.4, 26.8, ["Respuesta al instante", "Las 24 horas"], ["Validación de identidad", "Deuda y vencimiento", "Promesa de pago"]],
+  [27.4, 31.8, [], ["Atención por bot", "Varias charlas a la vez", "Intervención humana"]],
+  [32.3, 33.8, ["Respuestas por canal", "Promesas y\nmonto prometido"], []],
+  [34.4, 36.8, [], ["Contactabilidad", "Deuda alcanzada", "Lectura automática"]],
+  [37.3, 38.8, ["Volumen de gestión"], ["Efectividad", "Contactabilidad"]],
+  [39.3, 40.8, [], ["Consumo del mes", "Vencimiento de unidades"]],
+  [41.3, 42.8, ["Registro de cada acción"], ["Verificación\nde integridad"]],
+];
+
+// "CONTACT FLOW" in the top left corner, like the logo on the right.
+const Producto: React.FC<{ dur: number }> = ({ dur }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 14, dur - 10, dur], [0, 1, 1, 0], clamp);
+  return (
+    <div style={{ position: "absolute", left: 44, top: 40, height: 51, display: "flex", alignItems: "center", gap: 12, opacity: o, fontFamily: "Inter, sans-serif", filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.45))" }}>
+      <div style={{ width: 4, height: 30, borderRadius: 2, background: "#FF8C42" }} />
+      <div style={{ color: "white", fontSize: 24, fontWeight: 800, letterSpacing: 4 }}>CONTACT FLOW</div>
+    </div>
+  );
+};
+
 const FIN_BAR = 43;
 const B = (n: number) => Math.round(compas(n));
 const CIERRE = B(FIN_BAR);
@@ -224,6 +270,19 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
         <CierreFundido {...props} />
       </Sequence>
       <MarcaAgua hasta={CIERRE} />
+      <Sequence from={B(2)} durationInFrames={CIERRE - B(2)}>
+        <Producto dur={CIERRE - B(2)} />
+      </Sequence>
+      {LATERALES.map(([de, a, izq, der]) => (
+        <Sequence key={de} from={B(de)} durationInFrames={B(a) - B(de)}>
+          <Lateral izq={izq} der={der} dur={B(a) - B(de)} />
+        </Sequence>
+      ))}
+      {TITULOS.map(([de, a, etiqueta, frase]) => (
+        <Sequence key={etiqueta} from={B(de)} durationInFrames={B(a) - B(de)}>
+          <Titulo etiqueta={etiqueta} frase={frase} dur={B(a) - B(de)} />
+        </Sequence>
+      ))}
       <Audio
         src={staticFile("musica/leave-the-key.mp3")}
         volume={(f) => interpolate(f, [CF_COMPLETO_FRAMES - 45, CF_COMPLETO_FRAMES], [0.3, 0], clamp)}
