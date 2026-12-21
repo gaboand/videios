@@ -59,7 +59,7 @@ export const TabletReal: React.FC<{ w: number; h: number; ry?: number; rx?: numb
 // 2x with a clean lid outline; laid out at 1084x670,
 // background removed): the app screen (1280x800) is mapped onto the photo's
 // screen with a perspective matrix, so it sits exactly on the glass.
-const NB_MATRIZ = "matrix3d(0.37153578, -0.086574782, 0, -0.00018570713, -0.059937381, 0.44677352, 0, -3.0286637e-05, 0, 0, 1, 0, 295.91121, 139.82941, 0, 1)";
+export const NB_MATRIZ = "matrix3d(0.37153578, -0.086574782, 0, -0.00018570713, -0.059937381, 0.44677352, 0, -3.0286637e-05, 0, 0, 1, 0, 295.91121, 139.82941, 0, 1)";
 // espejo: the photo mirrored (the device turned the other way); the screen
 // is mirrored twice so its content still reads normally.
 export const NotebookFoto: React.FC<{ ancho: number; espejo?: boolean; children: React.ReactNode }> = ({ ancho, espejo, children }) => {

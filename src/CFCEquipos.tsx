@@ -1,53 +1,13 @@
-// Devices of the full Contact Flow video drawn in code (crisp edges at any
-// zoom), seen in real 3D perspective: a notebook (lid with the screen and the
-// keyboard deck hinged at 90 degrees) and a tablet with a visible edge. The
-// screen content is passed as children at its own size. lado: 1 turned to the
-// left (default), -1 turned the other way (left to right).
+import { Img, staticFile } from "remotion";
+import { NB_MATRIZ } from "./Mockups";
+
+// Devices of the full Contact Flow video with crisp edges at any zoom: a
+// tablet drawn in code in real 3D perspective, and the notebook photo with its
+// lid drawn in code. The screen content is passed as children at its own size.
+// lado: 1 turned to the left (default), -1 turned the other way.
 
 const METAL = "linear-gradient(135deg, #a3abb8, #4b525e 45%, #8a93a1)";
 const NEGRO = "#0b0c0f";
-
-// Notebook: screen 1280 x 800. Box (for the camera): 1320 x 1060.
-export const NB_BORDE = { x: 20, y: 22 };
-export const NB_CAJA = { W: 1320, H: 1200 };
-const LID_W = 1280 + 2 * 20;
-const LID_H = 800 + 22 + 34;
-const DECK_W = LID_W * 1.04;
-const DECK_D = 760;
-export const NotebookCSS: React.FC<{ lado?: number; children: React.ReactNode }> = ({ lado = 1, children }) => (
-  <div style={{ position: "relative", width: NB_CAJA.W, height: NB_CAJA.H, perspective: 3200, perspectiveOrigin: "50% 30%" }}>
-    <div style={{ position: "absolute", left: 0, top: 0, width: LID_W, height: LID_H, transformStyle: "preserve-3d", transformOrigin: "50% 100%", transform: `translateY(20px) rotateX(-20deg) rotateY(${-16 * lado}deg)` }}>
-      {/* Deck: keyboard, trackpad and the front lip, hinged at the lid bottom. */}
-      <div style={{ position: "absolute", left: (LID_W - DECK_W) / 2, top: LID_H - 6, width: DECK_W, height: DECK_D, transformOrigin: "50% 0", transform: "rotateX(90deg)", transformStyle: "preserve-3d" }}>
-        <div style={{ position: "absolute", inset: 0, borderRadius: "10px 10px 34px 34px", background: "linear-gradient(180deg, #4e545e, #5d646f 60%, #535a64)", boxShadow: "inset 0 0 0 2px rgba(255,255,255,0.08)" }} />
-        <div style={{ position: "absolute", left: 120, right: 120, top: 60, height: 360, borderRadius: 10, background: "#2a2e35", padding: 12, boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(15, 1fr)", gridAutoRows: "1fr", gap: 9 }}>
-          {Array.from({ length: 15 * 6 }).map((_, i) => (
-            <div key={i} style={{ borderRadius: 7, background: "linear-gradient(180deg, #23262c, #16181c)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" }} />
-          ))}
-        </div>
-        <div style={{ position: "absolute", left: DECK_W / 2 - 280, top: 470, width: 520, height: 250, borderRadius: 18, background: "linear-gradient(180deg, #59606b, #646b76)", boxShadow: "inset 0 0 0 2px rgba(0,0,0,0.18)" }} />
-        {/* Front lip, facing the camera. */}
-        <div style={{ position: "absolute", left: 0, right: 0, top: DECK_D, height: 22, transformOrigin: "50% 0", transform: "rotateX(-90deg)", borderRadius: "0 0 14px 14px", background: "linear-gradient(180deg, #9aa2ae, #5e6570)" }}>
-          <div style={{ position: "absolute", left: "44%", right: "44%", top: 0, height: 9, borderRadius: "0 0 9px 9px", background: "#3d424a" }} />
-        </div>
-      </div>
-      {/* Lid: back plane for the thickness, metal rim, black bezel, screen. */}
-      <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transformOrigin: "50% 100%", transform: "rotateX(14deg)" }}>
-        <div style={{ position: "absolute", inset: 0, borderRadius: "26px 26px 10px 10px", background: "#5a616c", transform: "translateZ(-14px)" }} />
-        <div style={{ position: "absolute", inset: 0, borderRadius: "26px 26px 10px 10px", background: "#3a3f47", transform: "translateZ(-7px)" }} />
-        <div style={{ position: "absolute", inset: 0, borderRadius: "26px 26px 10px 10px", padding: 3, boxSizing: "border-box", background: METAL, boxShadow: "0 40px 90px rgba(0,0,0,0.45)" }}>
-          <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "23px 23px 8px 8px", background: NEGRO, boxSizing: "border-box", padding: `${NB_BORDE.y - 3}px ${NB_BORDE.x - 3}px 0` }}>
-            <div style={{ position: "absolute", left: "50%", top: 7, width: 7, height: 7, marginLeft: -3.5, borderRadius: "50%", background: "#1f2a3d" }} />
-            <div style={{ position: "relative", width: 1280, height: 800, borderRadius: 4, overflow: "hidden" }}>
-              {children}
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 40%)", pointerEvents: "none" }} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
 
 // Tablet: screen 1180 x 820, 24 px black bezel, metal rim and an edge plane
 // behind it; turned in 3D. Box: 1234 x 874.
@@ -66,6 +26,31 @@ export const TabletCSS: React.FC<{ lado?: number; children: React.ReactNode }> =
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 38%)", pointerEvents: "none" }} />
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+);
+
+// Notebook from the product photo, cleaned up: the keyboard base is the photo
+// (public/contactflow/notebook-base.png, at 3x with a clean outline and the
+// left of the deck smoothed) and the lid, bezel and screen are drawn in code
+// with the photo's perspective (NB_MATRIZ), so their edges stay crisp. Box:
+// 1084 x 670 (photo px). espejo: turned the other way; the screen is mirrored
+// twice so it still reads normally.
+const LID = { l: 18, t: 34, r: 30, b: 34 };
+export const NotebookLimpia: React.FC<{ espejo?: boolean; children: React.ReactNode }> = ({ espejo, children }) => (
+  <div style={{ position: "relative", width: 1084, height: 670, transform: espejo ? "scaleX(-1)" : undefined }}>
+    <div style={{ position: "absolute", left: 40, right: 60, top: 610, height: 70, borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(0,0,0,0.55), rgba(0,0,0,0) 70%)", filter: "blur(4px)" }} />
+    <Img src={staticFile("contactflow/notebook-base.png")} style={{ position: "absolute", left: 0, top: 0, width: 1084, height: 670 }} />
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 800, transformOrigin: "0 0", transform: NB_MATRIZ }}>
+      <div style={{ position: "absolute", left: -LID.l, top: -LID.t, width: 1280 + LID.l + LID.r, height: 800 + LID.t + LID.b, borderRadius: "46px 46px 12px 12px", background: METAL, padding: "6px 12px 4px 6px", boxSizing: "border-box" }}>
+        <div style={{ width: "100%", height: "100%", borderRadius: "40px 40px 9px 9px", background: NEGRO, position: "relative" }}>
+          <div style={{ position: "absolute", left: "50%", top: 12, width: 10, height: 10, marginLeft: -5, borderRadius: "50%", background: "#1f2a3d" }} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 800, borderRadius: 5, overflow: "hidden", transform: espejo ? "scaleX(-1)" : undefined }}>
+        {children}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 40%)", pointerEvents: "none" }} />
       </div>
     </div>
   </div>
