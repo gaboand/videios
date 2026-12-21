@@ -90,51 +90,58 @@ const Producto: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-// Voice-over (ElevenLabs, voice Camila), played at 88% speed
-// (public/voz/locucion-contactflow-completo-088.mp3) so it fills the video
-// with no silence over 1.3 s: [from, to] in that file (s), start in the
-// video (s); each phrase lands on its section.
+// Voice-over (ElevenLabs, voice Camila, second take written to fill the
+// video at normal speed): [from, to] in the recording (s), start in the video
+// (s); each phrase lands on its section, no silence over 1.3 s.
 const VOZ: [number, number, number][] = [
-  [0.00, 3.77, 0.30],
-  [4.09, 7.06, 4.42],
-  [7.53, 12.43, 7.87],
-  [12.86, 15.53, 13.20],
-  [16.10, 22.86, 17.17],
-  [23.35, 27.48, 24.60],
-  [27.82, 30.31, 30.02],
-  [30.61, 33.08, 33.81],
-  [33.64, 39.28, 37.58],
-  [39.80, 45.61, 43.74],
-  [46.16, 51.89, 50.63],
-  [52.30, 54.92, 56.77],
-  [55.51, 57.48, 59.93],
-  [57.60, 61.97, 63.20],
-  [62.49, 64.49, 68.86],
-  [64.82, 66.73, 72.16],
-  [66.83, 69.14, 75.37],
-  [69.72, 71.40, 78.98],
-  [71.70, 74.55, 80.97],
+  [0.00, 3.86, 0.30],
+  [4.34, 7.74, 4.41],
+  [8.11, 10.72, 8.06],
+  [11.02, 13.18, 10.97],
+  [13.53, 15.97, 13.48],
+  [16.42, 21.11, 17.12],
+  [21.44, 24.10, 22.14],
+  [24.40, 26.71, 25.05],
+  [26.99, 30.06, 27.64],
+  [30.50, 33.31, 30.96],
+  [33.61, 36.77, 34.02],
+  [37.20, 43.28, 37.53],
+  [43.67, 49.94, 44.00],
+  [50.39, 53.17, 50.53],
+  [53.43, 56.32, 53.57],
+  [56.63, 58.99, 56.77],
+  [59.45, 62.06, 59.83],
+  [62.40, 64.71, 63.57],
+  [65.01, 67.50, 66.18],
+  [67.93, 70.56, 69.13],
+  [70.89, 73.61, 72.87],
+  [73.91, 76.98, 76.60],
+  [77.29, 82.13, 80.30],
 ];
 const TROZOS: string[][] = [
-  ["Más gestión, menos esfuerzo,", "mejores resultados."],
-  ["Con Contact Flow, llegás primero a tus clientes."],
-  ["Tus agentes virtuales hacen miles de llamados por hora", "y envían emails y WhatsApp a la vez:"],
-  ["lo que antes llevaba un mes, hoy se hace en horas."],
-  ["Programás cada campaña con sus canales, horarios y rellamados.", "Y la implementación es en días, no en meses."],
-  ["Automatizás tus procesos en un editor visual,", "combinando todos los canales,"],
-  ["con mensajes personalizados para cada cliente,"],
-  ["y cada resultado se clasifica al instante."],
-  ["Cuando el cliente responde, el agente de inteligencia artificial", "lo atiende a cualquier hora y valida su identidad."],
-  ["Le informa la deuda y lo acompaña hasta la promesa de pago:", "hasta un 25% más de recupero."],
-  ["En WhatsApp, el bot atiende muchas charlas a la vez", "y una persona de tu equipo interviene cuando hace falta:"],
+  ["Más gestión, menos esfuerzo", "y mejores resultados para tu cartera."],
+  ["Con Contact Flow llegás primero", "a tus clientes, antes que nadie."],
+  ["Tus agentes virtuales hacen miles de llamados por hora,"],
+  ["mientras envían emails y WhatsApp en simultáneo:"],
+  ["lo que antes llevaba un mes, hoy se resuelve en horas."],
+  ["Programás cada campaña eligiendo canales,", "cantidad de agentes, horarios y rellamados."],
+  ["Y la implementación se hace en días, no en meses."],
+  ["Automatizás tus procesos en un editor visual,"],
+  ["combinando llamados, WhatsApp, email y SMS."],
+  ["Cada mensaje sale personalizado", "con los datos del cliente,"],
+  ["y cada resultado se clasifica", "al instante, sin errores."],
+  ["Cuando el cliente responde, el agente de inteligencia artificial", "lo atiende al instante, a cualquier hora, y valida su identidad."],
+  ["Le informa la deuda, le ofrece opciones", "y lo acompaña hasta la promesa de pago:", "hasta un 25% más de recupero."],
+  ["En WhatsApp, el bot sostiene", "muchas conversaciones a la vez,"],
+  ["y cuando hace falta, una persona de tu equipo toma la charla:"],
   ["un equipo 70% más eficiente."],
-  ["Medís qué canal te trae más promesas,"],
-  ["y ves toda la gestión por resultado,", "para que tu cartera esté bien gestionada."],
-  ["Seguís cada indicador desde el celular,"],
-  ["controlás el consumo de cada canal,"],
-  ["y evitás errores con trazabilidad total."],
-  ["Reemplazá tu forma de gestionar."],
-  ["Agendá una demo en axonia.com.ar"],
+  ["Medís qué canal te trae", "más respuestas y más promesas,"],
+  ["y ves toda la gestión segmentada por resultado,"],
+  ["para que tu cartera esté siempre bien gestionada."],
+  ["Seguís cada indicador del mes,", "también desde el celular,"],
+  ["controlás cuánto consume cada canal", "y cuánto te queda,"],
+  ["y evitás errores con la trazabilidad", "completa de cada acción."],
+  ["Reemplazá tu forma de gestionar la cobranza.", "Agendá una demo en axonia.com.ar"],
 ];
 // Subtitles: each phrase split in its chunks, timed by length.
 const SUBS = VOZ.flatMap(([a, b, en], i) => {
@@ -349,7 +356,7 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
       ))}
       {VOZ.map(([a, b, en], i) => (
         <Sequence key={`voz-${i}`} from={Math.round(en * FPS)} durationInFrames={Math.round((b - a) * FPS) + 6}>
-          <Audio src={staticFile("voz/locucion-contactflow-completo-088.mp3")} trimBefore={Math.round(a * FPS)} durationInFrames={Math.round((b - a) * FPS) + 6} />
+          <Audio src={staticFile("voz/locucion-contactflow-completo-v2.mp3")} trimBefore={Math.round(a * FPS)} durationInFrames={Math.round((b - a) * FPS) + 6} />
         </Sequence>
       ))}
       <Audio
