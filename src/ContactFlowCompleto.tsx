@@ -116,7 +116,7 @@ const VOZ: [number, number, number][] = [
   [71.70, 74.55, 80.97],
 ];
 const TROZOS: string[][] = [
-  ["Los mejores resultados llegan", "con las mejores herramientas."],
+  ["Más gestión, menos esfuerzo,", "mejores resultados."],
   ["Con Contact Flow, llegás primero a tus clientes."],
   ["Tus agentes virtuales hacen miles de llamados por hora", "y envían emails y WhatsApp a la vez:"],
   ["lo que antes llevaba un mes, hoy se hace en horas."],
