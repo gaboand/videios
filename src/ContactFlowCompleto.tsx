@@ -9,7 +9,7 @@ import { CIERRE_FRAMES, CierreAxonia } from "./CierreAxonia";
 import { Gancho } from "./ContactFlowIntegral";
 import { Dispositivo } from "./Dispositivos";
 import { FondoAbstracto } from "./FondoAbstracto";
-import { compas, MarcaAgua, Props, Titulo } from "./Integral";
+import { compas, FPS, MarcaAgua, Props, Subtitulo, Titulo } from "./Integral";
 import { Lateral } from "./Publicitario";
 
 // Full Contact Flow video (16:9, about 86 s): the platform end to end.
@@ -20,7 +20,7 @@ import { Lateral } from "./Publicitario";
 // flow editor, templates), run (results), talk to the customer (email, chat
 // with the bot, WhatsApp), measure (channel comparison, segmentation,
 // dashboard) and control (units, change log). Closes with the Axonia brand
-// closing. Scenes are cut on the bars of the music (129 BPM).
+// closing. Voice-over with subtitles, music at 15%. Scenes are cut on the bars of the music (129 BPM).
 
 // frente: the straight tablet drawn in code (no perspective).
 type Disp = "notebook" | "tablet" | "frente" | "celular";
@@ -89,6 +89,64 @@ const Producto: React.FC<{ dur: number }> = ({ dur }) => {
     </div>
   );
 };
+
+// Voice-over (ElevenLabs, voice Camila), played at 88% speed
+// (public/voz/locucion-contactflow-completo-088.mp3) so it fills the video
+// with no silence over 1.3 s: [from, to] in that file (s), start in the
+// video (s); each phrase lands on its section.
+const VOZ: [number, number, number][] = [
+  [0.00, 3.77, 0.30],
+  [4.09, 7.06, 4.42],
+  [7.53, 12.43, 7.87],
+  [12.86, 15.53, 13.20],
+  [16.10, 22.86, 17.17],
+  [23.35, 27.48, 24.60],
+  [27.82, 30.31, 30.02],
+  [30.61, 33.08, 33.81],
+  [33.64, 39.28, 37.58],
+  [39.80, 45.61, 43.74],
+  [46.16, 51.89, 50.63],
+  [52.30, 54.92, 56.77],
+  [55.51, 57.48, 59.93],
+  [57.60, 61.97, 63.20],
+  [62.49, 64.49, 68.86],
+  [64.82, 66.73, 72.16],
+  [66.83, 69.14, 75.37],
+  [69.72, 71.40, 78.98],
+  [71.70, 74.55, 80.97],
+];
+const TROZOS: string[][] = [
+  ["Los mejores resultados llegan", "con las mejores herramientas."],
+  ["Con Contact Flow, llegás primero a tus clientes."],
+  ["Tus agentes virtuales hacen miles de llamados por hora", "y envían emails y WhatsApp a la vez:"],
+  ["lo que antes llevaba un mes, hoy se hace en horas."],
+  ["Programás cada campaña con sus canales, horarios y rellamados.", "Y la implementación es en días, no en meses."],
+  ["Automatizás tus procesos en un editor visual,", "combinando todos los canales,"],
+  ["con mensajes personalizados para cada cliente,"],
+  ["y cada resultado se clasifica al instante."],
+  ["Cuando el cliente responde, el agente de inteligencia artificial", "lo atiende a cualquier hora y valida su identidad."],
+  ["Le informa la deuda y lo acompaña hasta la promesa de pago:", "hasta un 25% más de recupero."],
+  ["En WhatsApp, el bot atiende muchas charlas a la vez", "y una persona de tu equipo interviene cuando hace falta:"],
+  ["un equipo 70% más eficiente."],
+  ["Medís qué canal te trae más promesas,"],
+  ["y ves toda la gestión por resultado,", "para que tu cartera esté bien gestionada."],
+  ["Seguís cada indicador desde el celular,"],
+  ["controlás el consumo de cada canal,"],
+  ["y evitás errores con trazabilidad total."],
+  ["Reemplazá tu forma de gestionar."],
+  ["Agendá una demo en axonia.com.ar"],
+];
+// Subtitles: each phrase split in its chunks, timed by length.
+const SUBS = VOZ.flatMap(([a, b, en], i) => {
+  const largo = TROZOS[i].reduce((n, t) => n + t.length, 0);
+  let t0 = en;
+  return TROZOS[i].map((t) => {
+    const d = ((b - a) * t.length) / largo;
+    const sub = { t, de: Math.round(t0 * FPS), a: Math.round((t0 + d) * FPS) };
+    t0 += d;
+    return sub;
+  });
+});
 
 const FIN_BAR = 43;
 const B = (n: number) => Math.round(compas(n));
@@ -284,9 +342,19 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
           <Titulo etiqueta={etiqueta} frase={frase} dur={B(a) - B(de)} />
         </Sequence>
       ))}
+      {SUBS.map((sub) => (
+        <Sequence key={sub.t} from={sub.de} durationInFrames={sub.a - sub.de}>
+          <Subtitulo texto={sub.t} dur={sub.a - sub.de} />
+        </Sequence>
+      ))}
+      {VOZ.map(([a, b, en], i) => (
+        <Sequence key={`voz-${i}`} from={Math.round(en * FPS)} durationInFrames={Math.round((b - a) * FPS) + 6}>
+          <Audio src={staticFile("voz/locucion-contactflow-completo-088.mp3")} trimBefore={Math.round(a * FPS)} durationInFrames={Math.round((b - a) * FPS) + 6} />
+        </Sequence>
+      ))}
       <Audio
         src={staticFile("musica/leave-the-key.mp3")}
-        volume={(f) => interpolate(f, [CF_COMPLETO_FRAMES - 45, CF_COMPLETO_FRAMES], [0.3, 0], clamp)}
+        volume={(f) => interpolate(f, [CF_COMPLETO_FRAMES - 45, CF_COMPLETO_FRAMES], [0.15, 0], clamp)}
       />
     </AbsoluteFill>
   );
