@@ -63,10 +63,11 @@ const TITULOS: [number, number, string, string][] = [
 
 // Key words beside the device (as in the ads): [from bar, to bar, left, right].
 const LATERALES: [number, number, string[], string[]][] = [
+  [2.3, 3.8, [], ["MFA", "Huella digital", "Doble autenticación"]],
   [4.4, 8.7, ["Agente de voz", "Email", "WhatsApp", "SMS"], ["Estado en vivo", "Resultado de cada llamado"]],
-  [10.6, 12.8, [], ["Franjas horarias por día", "Rellamados automáticos", "Base desde un CSV"]],
+  [10.6, 12.8, [], ["Multiagentes", "Ritmo de discado regulable", "Franjas horarias por día", "Rellamados automáticos"]],
   [13.4, 15.8, ["Llamados, WhatsApp,\nemail y SMS", "Decisiones según\nel resultado", "Link al bot de chat"], []],
-  [16.3, 17.8, [], ["Variables del cliente", "Plantillas aprobadas\nde WhatsApp"]],
+  [16.3, 17.8, [], ["Variables del cliente", "Plantillas aprobadas\nde WhatsApp", "Links que llevan al\ncanal más eficiente"]],
   [18.3, 19.8, ["Compromisos de pago", "Reintentos", "Búsqueda de datos"], []],
   [22.4, 26.8, ["Respuesta al instante", "Las 24 horas"], ["Validación de identidad", "Deuda y vencimiento", "Promesa de pago"]],
   [27.4, 31.8, [], ["Atención por bot", "Varias charlas a la vez", "Intervención humana"]],
