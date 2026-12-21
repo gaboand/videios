@@ -6,7 +6,7 @@ import { Campanas, Editor, Login, Sala } from "./CFCInicio";
 import { Chat, Control, Dashboard, Email } from "./CFCMovil";
 import { Comparacion, Plantillas, Resultados, Segmentacion, Unidades, WhatsApp } from "./CFCReportes";
 import { CIERRE_FRAMES, CierreAxonia } from "./CierreAxonia";
-import { Gancho } from "./ContactFlowIntegral";
+import { GanchoFoto } from "./GanchoFoto";
 import { Dispositivo } from "./Dispositivos";
 import { FondoAbstracto } from "./FondoAbstracto";
 import { compas, FPS, MarcaAgua, Props, Subtitulo, Titulo } from "./Integral";
@@ -367,11 +367,24 @@ export const ContactFlowCompleto: React.FC<Props> = (props) => {
   );
 };
 
-const GanchoFundido: React.FC<Props & { hasta: number }> = ({ hasta, ...props }) => {
+// Hook: the ad hook with its own clip (public/videos/analista.mp4, the
+// centre of the original clip cropped so the person is closer).
+const GanchoFundido: React.FC<Props & { hasta: number }> = ({ hasta }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ opacity: interpolate(f, [hasta - 2 * CRUCE, hasta], [1, 0], clamp) }}>
-      <Gancho {...props} />
+      <GanchoFoto
+        variante="c"
+        conVideo
+        video="videos/analista.mp4"
+        titulo="¿La mora sube y las ventas no acompañan?"
+        desdeBajada={46}
+        bajada={
+          <>
+            Lo que antes te llevaba un mes, hoy lo resolvés <span style={{ color: "#FF8C42", fontWeight: 700 }}>en horas</span>.
+          </>
+        }
+      />
     </AbsoluteFill>
   );
 };
