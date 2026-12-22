@@ -26,7 +26,15 @@ const { Componente, frames } = armarRecorrido({
     [19, 23, "CONFIGURACIÓN", "Internos, números y colas, sin técnicos"],
     [23, 26, "COLA DE ATENCIÓN", "Ninguna llamada queda sin respuesta"],
   ],
-  laterales: [],
+  laterales: [
+    [2.3, 3.8, [], ["Sin equipos ni cables", "Lista en días"]],
+    [4.4, 8.7, ["Llamadas en curso", "Estado de cada interno"], ["Cola de espera", "Tiempo de cada llamada"]],
+    [9.4, 11.8, ["Entrantes y salientes", "Filtros por resultado", "Búsqueda por teléfono"], []],
+    [12.4, 15.8, ["Llamadas por día"], ["Rendimiento por persona", "Tiempo hablado"]],
+    [16.4, 18.8, ["Escuchar y descargar", "Guardadas 6 meses"], []],
+    [19.4, 22.8, [], ["Internos", "Números", "Horarios y menú"]],
+    [23.4, 25.8, [], ["Atiende el primero libre", "Música de espera", "Espera máxima"]],
+  ],
   producto: "VOICE CONNECT",
   iconos: VC_ICONOS,
   sinWsp: true,
@@ -42,7 +50,40 @@ const { Componente, frames } = armarRecorrido({
   },
   pills: ["Llamadas en vivo", "Historial y grabaciones", "Actividad por persona", "Colas e internos"],
   finBar: 26,
-  musica: 0.3,
+  // Voice-over (ElevenLabs, voice Camila, normal speed): [from, to] in the
+  // recording (s), start in the video (s); each phrase on its section.
+  voz: {
+    archivo: "voz/locucion-voiceconnect.mp3",
+    frases: [
+      [0.00, 3.85, 0.30],
+      [4.20, 7.17, 4.40],
+      [7.51, 11.17, 7.82],
+      [11.47, 16.04, 11.78],
+      [16.35, 20.76, 17.12],
+      [21.08, 23.18, 22.68],
+      [23.49, 27.44, 25.09],
+      [27.78, 33.45, 30.15],
+      [33.77, 40.23, 36.07],
+      [40.50, 44.78, 43.15],
+      [45.11, 48.03, 47.75],
+      [48.34, 51.15, 50.98],
+    ],
+    trozos: [
+      ["Atender bien a tus clientes empieza", "por no perder ninguna llamada."],
+      ["Voice Connect lleva la telefonía", "de tu equipo a la nube."],
+      ["Ves en tiempo real cada llamada en curso", "y el estado de cada interno:"],
+      ["si una llamada entra en espera, la atiende", "el primero que está libre, sin que nadie la pierda."],
+      ["Cada llamada queda registrada, y con un par de filtros", "encontrás las que no se atendieron."],
+      ["Desde el celular seguís la actividad del equipo:"],
+      ["cuántas llamadas hizo cada persona,", "cuántas atendió y cuánto tiempo habló."],
+      ["Las conversaciones se graban: las escuchás", "o las descargás cuando las necesitás,", "para capacitar o auditar."],
+      ["Sumás internos, números y horarios en minutos,", "desde la misma pantalla,", "sin técnicos ni equipos que instalar."],
+      ["Y definís quién atiende cada cola,", "para que tus clientes nunca esperen de más."],
+      ["Voice Connect, la telefonía", "de tu centro de contacto."],
+      ["Agendá una demo en axonia.com.ar"],
+    ],
+  },
+  musica: 0.15,
 });
 
 export const VoiceConnect = Componente;
