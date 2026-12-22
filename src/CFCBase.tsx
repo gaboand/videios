@@ -85,7 +85,9 @@ export const ACT = { inicio: 0, campanas: 1, whatsapp: 2, flujos: 3, plantillas:
 
 // Desktop chrome: dark header with the logo and the user, navy side bar
 // with the active icon in orange and the floating WhatsApp button.
-export const Cromo: React.FC<{ W: number; H: number; activo: number; children: React.ReactNode }> = ({ W, H, activo, children }) => (
+// iconos: side bar icons (default: Contact Flow's); "" draws a separator line.
+// sinWsp: hides the floating WhatsApp button (Voice Connect has none).
+export const Cromo: React.FC<{ W: number; H: number; activo: number; iconos?: string[]; sinWsp?: boolean; children: React.ReactNode }> = ({ W, H, activo, iconos = LATERAL_ICONOS, sinWsp, children }) => (
   <div style={{ position: "relative", width: W, height: H, background: HEAD, fontFamily: FUENTE, overflow: "hidden" }}>
     <div style={{ position: "absolute", left: SIDE, top: HEADER, right: 0, bottom: 0, background: FONDO, overflow: "hidden" }}>{children}</div>
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: HEADER, background: HEAD, display: "flex", alignItems: "center", zIndex: 5 }}>
@@ -102,11 +104,11 @@ export const Cromo: React.FC<{ W: number; H: number; activo: number; children: R
       </div>
     </div>
     <div style={{ position: "absolute", left: 0, top: HEADER, width: SIDE, bottom: 0, background: LATERAL, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 20, gap: H > 810 ? 26 : 25, zIndex: 5 }}>
-      {LATERAL_ICONOS.map((d, i) => (
-        <Icono key={i} d={d} s={19} c={i === activo ? NARANJA : "#e5e7eb"} />
-      ))}
+      {iconos.map((d, i) =>
+        d ? <Icono key={i} d={d} s={19} c={i === activo ? NARANJA : "#e5e7eb"} /> : <div key={i} style={{ width: 30, height: 1, background: "#334155" }} />,
+      )}
     </div>
-    <div style={{ position: "absolute", right: 24, bottom: 22, width: 56, height: 56, borderRadius: "50%", background: "#25d366", boxShadow: "0 6px 16px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 6 }}>
+    <div style={{ display: sinWsp ? "none" : "flex", position: "absolute", right: 24, bottom: 22, width: 56, height: 56, borderRadius: "50%", background: "#25d366", boxShadow: "0 6px 16px rgba(0,0,0,0.2)", alignItems: "center", justifyContent: "center", zIndex: 6 }}>
       <Icono d={I.wsp} s={30} c="white" w={1.7} />
     </div>
   </div>
