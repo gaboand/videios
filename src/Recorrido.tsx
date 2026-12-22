@@ -36,8 +36,10 @@ export type ConfigRecorrido = {
   sinWsp?: boolean;
   gancho: { video: string; titulo: string; bajada: React.ReactNode; velocidad?: number };
   pills: string[];
-  // Bar where the closing starts.
+  // Bar where the closing starts, and extra frames to hold it (for a long
+  // voice-over).
   finBar: number;
+  extraCierre?: number;
   // Voice-over: file in public/, [from, to] in the recording (s) and start in
   // the video (s) per phrase, and its subtitle chunks.
   voz?: { archivo: string; frases: [number, number, number][]; trozos: string[][] };
@@ -94,7 +96,7 @@ const camara = (e: Escena, f: number) => {
 
 export const armarRecorrido = (cfg: ConfigRecorrido) => {
   const CIERRE = B(cfg.finBar);
-  const frames = CIERRE + CIERRE_FRAMES;
+  const frames = CIERRE + CIERRE_FRAMES + (cfg.extraCierre ?? 0);
 
   // What the device screen shows at global frame g.
   const Pantalla: React.FC<{ g: number; escenas: Escena[] }> = ({ g, escenas }) => {
